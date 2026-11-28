@@ -1,5 +1,7 @@
 # 📡 ha-meshtastic-alerts
 
+[![cortisol: low](.github/low-cortisol.svg)](CONTRIBUTING.md#using-ai-tools)
+
 **Get Home Assistant alerts even when the internet is down.**
 
 This package sends Home Assistant alerts (power, WAN, garage, alarm, leak, startup) over a
