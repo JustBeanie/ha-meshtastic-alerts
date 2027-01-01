@@ -245,13 +245,13 @@ script:
   remote_wan_alert:
     alias: Remote WAN Alert
     icon: mdi:wan
-    description: "Handler for Meshtastic wanAlert ('on' = Connected). Dispatched by the router only."
+    description: "Handler for Meshtastic wanAlert. Names the line when the sender gives one. Dispatched by the router only."
     fields: *message_field
     sequence:
       - action: script.meshtastic_remote_notify
         data:
           title: ⚠️ Remote Wan Alert
-          message: "Wan is now {{ 'Connected' if message.state == 'on' else 'Disconnected' }}"
+          message: "Internet is {{ {'main': 'back on the main line', 'backup': 'on the backup line', 'down': 'down'}.get(message.line | default('', true), 'connected' if message.state == 'on' else 'disconnected') }}."
           requested_notify: "{{ message.notify | default('', true) }}"
       - stop: Remote alert delivered
 
