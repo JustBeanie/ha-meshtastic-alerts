@@ -25,12 +25,16 @@ Keep messages short. LoRa payloads are small, about 200 bytes of text.
 | Type | Handler | Push title |
 |---|---|---|
 | `upsAlert` | `script.remote_ups_alert` | ⚠️ Remote Power Alert |
-| `wanAlert` | `script.remote_wan_alert` | ⚠️ Remote Wan Alert (`state: on` → Connected, anything else → Disconnected) |
+| `wanAlert` | `script.remote_wan_alert` | ⚠️ Remote Wan Alert (`state: on` → connected, anything else → disconnected) |
 | `garageAlert` | `script.remote_garage_alert` | ⚠️ Remote Garage Alert |
 | `alarmAlert` | `script.remote_alarm_alert` | ⚠️ Remote Alarm Alert |
 | `leakAlert` | `script.remote_leak_alert` | ⚠️ Remote Leak Alert |
 | `startupAlert` | `script.remote_startup_alert` | ⚠️ Remote Startup Alert |
 | `ack` | none: the router stops | n/a |
+
+**Houses with a backup line** can add `line` to a `wanAlert` with `extra={'line': 'backup'}`. The values are
+`main`, `backup` and `down`, and the push then names the line. Keep `state` meaning "is there internet"
+(`on` for `main` and `backup`), so receivers that don't know `line` still work.
 
 ## The router (`automation.mesh_remote_alert`)
 
